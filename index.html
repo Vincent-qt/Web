@@ -21,7 +21,9 @@
       property="og:description"
       content="Vincent Qitai Lai graduated first in the Master of Finance programme at The Hong Kong Polytechnic University with Distinction. Explore his experience in investment products, valuation and digital banking."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://qitai.ink/assets/harbour-sculpture.jpg" />
+    <meta property="og:image:alt" content="A miniature of Victoria Harbour in gold and white" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <script type="application/ld+json">
       {
@@ -93,6 +95,12 @@
       <symbol id="i-cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5.5 14 0v-6M22 10v7"/></symbol>
       <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="M7 14 5 22l7-3 7 3-2-8M9 9l2 2 4-4"/></symbol>
       <symbol id="i-visa" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4.2"/><path d="M8 10h8M12 6q-3.5 4 0 8 3.5-4 0-8M9 18h6"/></symbol>
+      <symbol id="i-market" viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M6 15l5-6 4 3 6-8m-5 0h5v5"/></symbol>
+      <symbol id="i-product" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8m-4-4v4M5 12l4-4 4 4 5-5"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h12M9 2v3m4 0c-1 6-5 10-10 12M5 8c1 3 4 6 7 7m0 6 5-12 5 12m-8-4h6"/></symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5H2zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
@@ -102,7 +110,7 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#home">Vincent Lai</a>
+        <a class="brand" href="#home">Vincent <i>Lai</i></a>
         <button
           class="feedback-fab"
           type="button"
@@ -139,7 +147,7 @@
         <section class="hero" id="profile" aria-labelledby="name">
           <div class="container hero-layout">
             <div class="hero-copy">
-              <p class="availability" data-i18n="hero_status">Hong Kong</p>
+              <p class="availability"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hero_status">Hong Kong</span></p>
               <h1 id="name">Vincent Qitai Lai <span lang="zh-Hant">賴啟泰</span></h1>
               <p class="specialism" data-i18n="hero_title">Investment Products &amp; Digital Banking</p>
               <p class="hero-summary" data-i18n="hero_summary">I graduated first in the Master of Finance programme at The Hong Kong Polytechnic University. During my internship at ZA Bank, I compared ETFs and designed prototypes for stock search and transfers.</p>
@@ -154,7 +162,13 @@
                 </a>
               </div>
             </div>
-            <img class="harbour" src="./assets/victoria-harbour.jpg" width="1536" height="1024" alt="" fetchpriority="high" />
+            <div class="harbour-scene" aria-hidden="true">
+              <div class="harbour-model">
+                <img src="./assets/harbour-sculpture.jpg" width="1536" height="1024" alt="" draggable="false" fetchpriority="high" />
+                <span class="glint"></span>
+                <span class="glint"></span>
+              </div>
+            </div>
           </div>
 
           <div class="credentials">
@@ -194,105 +208,125 @@
 
       <section class="section container" id="experience">
         <div class="section-intro">
-          <h2 data-i18n="experience_kicker">Professional Experience</h2>
+          <h2 id="experience-title" data-i18n="experience_kicker">Professional Experience</h2>
           <button class="toggle-all" type="button" data-toggle-all hidden>
             <span data-i18n="expand_all">Expand all</span>
           </button>
         </div>
 
-        <div class="career-timeline">
-          <details class="career-item" open>
-            <summary>
-              <span class="career-period">
-                <span class="experience-date" data-i18n="za_meta">Jun – Aug 2026</span>
-                <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="za_location">Hong Kong</span></span>
-              </span>
-              <span class="career-role">
-                <strong data-i18n="za_title">Investment Team Intern</strong>
-                <span class="experience-company" data-i18n="za_company">ZA Bank Limited · Wealth Management Department</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <dl class="workstreams">
-              <div>
-                <dt data-i18n="za_stream_title_1">Product design</dt>
-                <dd data-i18n="za_stream_text_1">Drafted PRDs and Figma prototypes for stock search, market labels, quote displays, OCR address-proof review, and stock-transfer workflows.</dd>
-              </div>
-              <div>
-                <dt data-i18n="za_stream_title_2">Market research</dt>
-                <dd data-i18n="za_stream_text_2">Compared Hong Kong and U.S. brokers on ETF and IPO services, fees, fixed income, market news, AI tools and stock transfers. Recommended product improvements based on the findings.</dd>
-              </div>
-              <div>
-                <dt data-i18n="za_stream_title_3">Investor content</dt>
-                <dd data-i18n="za_stream_text_3">Produced customer-facing feed content and ETF comparisons covering holdings, performance, fees, risk, and peer positioning.</dd>
-              </div>
-              <div>
-                <dt data-i18n="za_stream_title_4">Product delivery</dt>
-                <dd data-i18n="za_stream_text_4">Reviewed requirements with business, technology and operations teams, refined business rules and prototypes, and evaluated market news providers and their coverage.</dd>
-              </div>
-              <div>
-                <dt data-i18n="za_stream_title_5">AI proposals</dt>
-                <dd data-i18n="za_stream_text_5">Proposed an AI bot to track market trends, competitors and user feedback, and an assistant to summarise key business metrics from dashboard screenshots.</dd>
-              </div>
-            </dl>
-          </details>
+        <div class="career-browser">
+          <div class="career-nav" role="tablist" aria-orientation="vertical" aria-labelledby="experience-title" hidden>
+            <button type="button" role="tab" id="tab-za" aria-controls="panel-za">
+              <span data-i18n="za_short">ZA Bank</span>
+              <small data-i18n="za_meta">Jun – Aug 2026</small>
+            </button>
+            <button type="button" role="tab" id="tab-ta" aria-controls="panel-ta">
+              <span data-i18n="ta_short">City University of Macau</span>
+              <small data-i18n="ta_meta">Sep 2023 – Jun 2024</small>
+            </button>
+            <button type="button" role="tab" id="tab-cs" aria-controls="panel-cs">
+              <span data-i18n="cs_short">Chinasoft International</span>
+              <small data-i18n="cs_meta">Jul – Aug 2023</small>
+            </button>
+            <button type="button" role="tab" id="tab-cgb" aria-controls="panel-cgb">
+              <span data-i18n="cgb_short">China Guangfa Bank</span>
+              <small data-i18n="cgb_meta">May – Aug 2022</small>
+            </button>
+          </div>
+          <div class="career-timeline">
+            <details class="career-item" open>
+              <summary>
+                <span class="career-period">
+                  <span class="experience-date" data-i18n="za_meta">Jun – Aug 2026</span>
+                  <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="za_location">Hong Kong</span></span>
+                </span>
+                <span class="career-role">
+                  <strong data-i18n="za_title">Investment Team Intern</strong>
+                  <span class="experience-company" data-i18n="za_company">ZA Bank Limited · Wealth Management Department</span>
+                </span>
+                <span class="disclosure" aria-hidden="true"></span>
+              </summary>
+              <dl class="workstreams">
+                <div>
+                  <dt data-i18n="za_stream_title_1">Product design</dt>
+                  <dd data-i18n="za_stream_text_1">Drafted PRDs and Figma prototypes for stock search, market labels, quote displays, OCR address-proof review, and stock-transfer workflows.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="za_stream_title_2">Market research</dt>
+                  <dd data-i18n="za_stream_text_2">Compared Hong Kong and U.S. brokers on ETF and IPO services, fees, fixed income, market news, AI tools and stock transfers. Recommended product improvements based on the findings.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="za_stream_title_3">Investor content</dt>
+                  <dd data-i18n="za_stream_text_3">Produced customer-facing feed content and ETF comparisons covering holdings, performance, fees, risk, and peer positioning.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="za_stream_title_4">Product delivery</dt>
+                  <dd data-i18n="za_stream_text_4">Reviewed requirements with business, technology and operations teams, refined business rules and prototypes, and evaluated market news providers and their coverage.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="za_stream_title_5">AI proposals</dt>
+                  <dd data-i18n="za_stream_text_5">Proposed an AI bot to track market trends, competitors and user feedback, and an assistant to summarise key business metrics from dashboard screenshots.</dd>
+                </div>
+              </dl>
+            </details>
 
-          <details class="career-item">
-            <summary>
-              <span class="career-period">
-                <span class="experience-date" data-i18n="ta_meta">Sep 2023 – Jun 2024</span>
-                <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ta_location">Macau</span></span>
-              </span>
-              <span class="career-role">
-                <strong data-i18n="ta_title">Teaching Assistant, Financial Management</strong>
-                <span class="experience-company" data-i18n="ta_company">Faculty of Finance, City University of Macau</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <ul>
-              <li data-i18n="ta_bullet_1">Graded assignments, quizzes, and examinations with consistent academic standards.</li>
-              <li data-i18n="ta_bullet_2">Delivered review and Q&amp;A support on time value of money, financial ratios, and budgeting.</li>
-              <li data-i18n="ta_bullet_3">Organized student feedback to support course-content and teaching-method improvements.</li>
-            </ul>
-          </details>
+            <details class="career-item">
+              <summary>
+                <span class="career-period">
+                  <span class="experience-date" data-i18n="ta_meta">Sep 2023 – Jun 2024</span>
+                  <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="ta_location">Macau</span></span>
+                </span>
+                <span class="career-role">
+                  <strong data-i18n="ta_title">Teaching Assistant, Financial Management</strong>
+                  <span class="experience-company" data-i18n="ta_company">Faculty of Finance, City University of Macau</span>
+                </span>
+                <span class="disclosure" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li data-i18n="ta_bullet_1">Graded assignments, quizzes, and examinations with consistent academic standards.</li>
+                <li data-i18n="ta_bullet_2">Delivered review and Q&amp;A support on time value of money, financial ratios, and budgeting.</li>
+                <li data-i18n="ta_bullet_3">Organized student feedback to support course-content and teaching-method improvements.</li>
+              </ul>
+            </details>
 
-          <details class="career-item">
-            <summary>
-              <span class="career-period">
-                <span class="experience-date" data-i18n="cs_meta">Jul – Aug 2023</span>
-                <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cs_location">Foshan</span></span>
-              </span>
-              <span class="career-role">
-                <strong data-i18n="cs_title">Junior Engineer</strong>
-                <span class="experience-company" data-i18n="cs_company">Shanghai Chinasoft-International Huateng (Shanghai) Software Systems Co., Ltd.</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <ul>
-              <li data-i18n="cs_bullet_1">Analysed mortgage approval workflows across application, document review, credit evaluation, and approval.</li>
-              <li data-i18n="cs_bullet_2">Designed and executed normal, exception, and boundary test scenarios against expected outcomes.</li>
-              <li data-i18n="cs_bullet_3">Logged defects with reproduction steps, impact assessment, and severity to improve issue traceability.</li>
-            </ul>
-          </details>
+            <details class="career-item">
+              <summary>
+                <span class="career-period">
+                  <span class="experience-date" data-i18n="cs_meta">Jul – Aug 2023</span>
+                  <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cs_location">Foshan</span></span>
+                </span>
+                <span class="career-role">
+                  <strong data-i18n="cs_title">Junior Engineer</strong>
+                  <span class="experience-company" data-i18n="cs_company">Shanghai Chinasoft-International Huateng (Shanghai) Software Systems Co., Ltd.</span>
+                </span>
+                <span class="disclosure" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li data-i18n="cs_bullet_1">Analysed mortgage approval workflows across application, document review, credit evaluation, and approval.</li>
+                <li data-i18n="cs_bullet_2">Designed and executed normal, exception, and boundary test scenarios against expected outcomes.</li>
+                <li data-i18n="cs_bullet_3">Logged defects with reproduction steps, impact assessment, and severity to improve issue traceability.</li>
+              </ul>
+            </details>
 
-          <details class="career-item">
-            <summary>
-              <span class="career-period">
-                <span class="experience-date" data-i18n="cgb_meta">May – Aug 2022</span>
-                <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cgb_location">Guangzhou</span></span>
-              </span>
-              <span class="career-role">
-                <strong data-i18n="cgb_title">Experience Management Intern</strong>
-                <span class="experience-company" data-i18n="cgb_company">China Guangfa Bank | Head Office Credit Card Center</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <ul>
-              <li data-i18n="cgb_bullet_1">Supported project reporting through data collection, analysis, consolidation, and stakeholder communication.</li>
-              <li data-i18n="cgb_bullet_2">Contributed to workflow and operational improvement initiatives using JMP-supported analysis.</li>
-              <li data-i18n="cgb_bullet_3">Coordinated innovation-incubation and Lean Six Sigma training activities, materials, and follow-up.</li>
-            </ul>
-          </details>
+            <details class="career-item">
+              <summary>
+                <span class="career-period">
+                  <span class="experience-date" data-i18n="cgb_meta">May – Aug 2022</span>
+                  <span class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cgb_location">Guangzhou</span></span>
+                </span>
+                <span class="career-role">
+                  <strong data-i18n="cgb_title">Experience Management Intern</strong>
+                  <span class="experience-company" data-i18n="cgb_company">China Guangfa Bank | Head Office Credit Card Center</span>
+                </span>
+                <span class="disclosure" aria-hidden="true"></span>
+              </summary>
+              <ul>
+                <li data-i18n="cgb_bullet_1">Supported project reporting through data collection, analysis, consolidation, and stakeholder communication.</li>
+                <li data-i18n="cgb_bullet_2">Contributed to workflow and operational improvement initiatives using JMP-supported analysis.</li>
+                <li data-i18n="cgb_bullet_3">Coordinated innovation-incubation and Lean Six Sigma training activities, materials, and follow-up.</li>
+              </ul>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -359,26 +393,32 @@
         </div>
         <div class="skills-matrix">
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg>
             <h3 data-i18n="skill_title_1">Finance and Valuation</h3>
             <p data-i18n="skill_text_1">Corporate valuation, financial accounting, investment analysis, DCF, comparable companies, precedent transactions, three-statement modelling, earnings quality, capital structure, WACC, sensitivity analysis, and financial-statement interpretation.</p>
           </article>
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-market"/></svg>
             <h3 data-i18n="skill_title_2">Investment Products and Markets</h3>
             <p data-i18n="skill_text_2">Brokerage benchmarking, ETF comparison, IPO and fixed-income product research, market news, transfer workflows, investor education, and competitor analysis.</p>
           </article>
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-product"/></svg>
             <h3 data-i18n="skill_title_3">Product and Delivery</h3>
             <p data-i18n="skill_text_3">PRDs, Figma prototyping, requirement reviews, business-rule refinement, stakeholder coordination, product benchmarking, and AI-product ideation.</p>
           </article>
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
             <h3 data-i18n="skill_title_4">Data and Technology</h3>
             <p data-i18n="skill_text_4">Python, Power BI, Tableau, Stata, EViews, JMP, Microsoft Office, workflow testing, defect management, and AI-assisted prototyping.</p>
           </article>
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>
             <h3 data-i18n="skill_title_5">Market Platforms</h3>
             <p data-i18n="skill_text_5">Practical experience with Bloomberg Terminal and Wind for financial information, market monitoring, and research support.</p>
           </article>
           <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-language"/></svg>
             <h3 data-i18n="skill_title_6">Languages and Qualification</h3>
             <p data-i18n="skill_text_6">Cantonese native, Mandarin native, English fluent, and HKSI Licensing Examination Paper 1 passed.</p>
           </article>

@@ -24,6 +24,12 @@ const translations = {
     proof_visa_value: "IANG Visa Holder",
     proof_visa: "Hong Kong",
     experience_kicker: "Professional Experience",
+    za_short: "ZA Bank",
+    ta_short: "City University of Macau",
+    cs_short: "Chinasoft International",
+    cgb_short: "China Guangfa Bank",
+    view_all: "View all",
+    by_company: "By company",
     za_meta: "Jun – Aug 2026",
     za_title: "Investment Team Intern",
     za_company: "ZA Bank Limited · Wealth Management Department",
@@ -164,6 +170,12 @@ const translations = {
     proof_visa_value: "IANG 簽證持有人",
     proof_visa: "香港",
     experience_kicker: "工作經歷",
+    za_short: "眾安銀行",
+    ta_short: "澳門城市大學",
+    cs_short: "中軟國際華騰",
+    cgb_short: "廣發銀行",
+    view_all: "查看全部",
+    by_company: "按機構瀏覽",
     za_meta: "2026 年 6 月至 8 月",
     za_title: "投資團隊實習生",
     za_company: "眾安銀行有限公司 · 財富管理部",
@@ -282,6 +294,12 @@ const translations = {
     proof_visa_value: "IANG 签证持有人",
     proof_visa: "香港",
     experience_kicker: "工作经历",
+    za_short: "众安银行",
+    ta_short: "澳门城市大学",
+    cs_short: "中软国际华腾",
+    cgb_short: "广发银行",
+    view_all: "查看全部",
+    by_company: "按机构浏览",
     za_meta: "2026 年 6 月至 8 月",
     za_title: "投资团队实习生",
     za_company: "众安银行有限公司 · 财富管理部",
@@ -496,19 +514,120 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const careerNav = document.querySelector(".career-nav");
+const tabs = [...careerNav.querySelectorAll("button")];
+let selectedRole = 0;
+let viewAll = false;
+
+// Reuse the translated content in native mobile disclosures and desktop tab panels.
+const panels = roles.map((role, index) => {
+  const panel = document.createElement("article");
+  panel.className = "career-item";
+  panel.id = tabs[index].getAttribute("aria-controls");
+  panel.tabIndex = 0;
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tabs[index].id);
+  const heading = document.createElement("div");
+  heading.className = "career-heading";
+  panel.append(heading);
+  return panel;
+});
+
+function selectRole(index) {
+  selectedRole = index;
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = index === i ? 0 : -1;
+    tab.setAttribute("aria-selected", String(index === i));
+    panels[i].hidden = index !== i;
+  });
+}
+
 function updateToggle() {
-  const expanded = roles.every((role) => role.open);
+  const expanded = mobile.matches ? roles.every((role) => role.open) : viewAll;
   const label = toggleAll.querySelector("span");
-  label.dataset.i18n = expanded ? "collapse_all" : "expand_all";
+  label.dataset.i18n = mobile.matches
+    ? (expanded ? "collapse_all" : "expand_all")
+    : (expanded ? "by_company" : "view_all");
   label.textContent = getCopy()[label.dataset.i18n];
   toggleAll.classList.toggle("all-open", expanded);
 }
+
+function renderExperience() {
+  const tabbed = !mobile.matches && !viewAll;
+  careerNav.hidden = !tabbed;
+  roles.forEach((role, i) => {
+    const summary = role.querySelector("summary");
+    const panel = panels[i];
+    const heading = panel.firstElementChild;
+    if (tabbed && role.isConnected) {
+      heading.append(...summary.children);
+      panel.append(summary.nextElementSibling);
+      role.replaceWith(panel);
+    } else if (!tabbed && panel.isConnected) {
+      summary.append(...heading.children);
+      role.append(heading.nextElementSibling);
+      panel.replaceWith(role);
+      role.open = viewAll || i === selectedRole;
+    }
+  });
+  selectRole(selectedRole);
+  updateToggle();
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectRole(index));
+  tab.addEventListener("keydown", (event) => {
+    const next = {
+      ArrowUp: (index + tabs.length - 1) % tabs.length,
+      ArrowDown: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    selectRole(next);
+    tabs[next].focus();
+  });
+});
+
 toggleAll.hidden = false;
 toggleAll.addEventListener("click", () => {
-  const expand = !roles.every((role) => role.open);
-  roles.forEach((role) => { role.open = expand; });
+  if (mobile.matches) {
+    const expand = !roles.every((role) => role.open);
+    roles.forEach((role) => { role.open = expand; });
+  } else {
+    viewAll = !viewAll;
+    renderExperience();
+  }
 });
-roles.forEach((role) => role.addEventListener("toggle", updateToggle));
+roles.forEach((role, index) => role.addEventListener("toggle", () => {
+  if (role.open && role.isConnected && !roles.every((item) => item.open)) selectedRole = index;
+  updateToggle();
+}));
+mobile.addEventListener("change", () => {
+  viewAll = false;
+  renderExperience();
+});
+renderExperience();
+
+const scene = document.querySelector(".harbour-scene");
+const model = scene.querySelector(".harbour-model");
+const tilt = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+function resetTilt() {
+  model.style.removeProperty("--pitch");
+  model.style.removeProperty("--yaw");
+}
+scene.addEventListener("pointermove", (event) => {
+  if (!tilt.matches || event.pointerType === "touch") return;
+  const bounds = scene.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  model.style.setProperty("--pitch", -y * 9 + "deg");
+  model.style.setProperty("--yaw", x * 14 + "deg");
+});
+scene.addEventListener("pointerleave", resetTilt);
+scene.addEventListener("pointercancel", resetTilt);
+tilt.addEventListener("change", resetTilt);
 
 let scrollTicking = false;
 let currentLink = null;
@@ -543,7 +662,7 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
     closeNavigation();
     // Keep the same entry in view when translated paragraphs change height.
-    const anchors = document.querySelectorAll("main section, .career-item, #exchange, .skills-matrix article");
+    const anchors = document.querySelectorAll("main section, .career-item:not([hidden]), #exchange, .skills-matrix article");
     const marker = siteHeader.offsetHeight + 12;
     const anchor = [...anchors].reverse().find((node) => node.getBoundingClientRect().top <= marker);
     const top = anchor?.getBoundingClientRect().top;
