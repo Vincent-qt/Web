@@ -124,6 +124,12 @@ const translations = {
     footer_focus: "Finance | Investment Products | Analytics",
     footer_copyright: "Copyright 2026 LAI Qitai. All rights reserved.",
     copy_success: "Copied to clipboard",
+    privacy_label: "Privacy settings",
+    privacy_body: "This site uses Cloudflare Web Analytics and a 30-day counter for traffic, region, referral category, browser, device, language, reading time and clicks. The counter stores totals only, not IP addresses, identifiers or messages.",
+    privacy_toggle: "Allow anonymous statistics on this browser",
+    privacy_signal: "Statistics are off because of your browser’s privacy preference.",
+    privacy_save: "Save settings",
+    privacy_temporary: "Preference saved for this tab only.",
     feedback_fab: "Give Me Advice",
     feedback_title: "Career Development Suggestion Box",
     feedback_intro: "Share a suggestion for my career development. No name is required.",
@@ -248,6 +254,12 @@ const translations = {
     footer_focus: "金融 | 投資產品 | 分析",
     footer_copyright: "2026 LAI Qitai 版權所有。",
     copy_success: "已複製",
+    privacy_label: "私隱設定",
+    privacy_body: "本網站使用 Cloudflare Web Analytics 及保留 30 天的計數器，統計瀏覽量、地區、來源類別、瀏覽器、裝置、語言、閱讀時間及點擊次數。計數器只儲存總數，不記錄 IP 地址、個人識別碼或留言內容。",
+    privacy_toggle: "允許此瀏覽器參與匿名統計",
+    privacy_signal: "已遵從瀏覽器的私隱偏好，停用統計。",
+    privacy_save: "儲存設定",
+    privacy_temporary: "設定只適用於本次瀏覽。",
     feedback_fab: "給我建議",
     feedback_title: "職涯發展建議箱",
     feedback_intro: "歡迎提供你對我職涯發展的建議，毋須填寫姓名。",
@@ -372,6 +384,12 @@ const translations = {
     footer_focus: "金融 | 投资产品 | 分析",
     footer_copyright: "2026 LAI Qitai 版权所有。",
     copy_success: "已复制",
+    privacy_label: "隐私设置",
+    privacy_body: "本站使用 Cloudflare Web Analytics 和保留 30 天的计数器，统计浏览量、地区、来源类别、浏览器、设备、语言、阅读时间和点击次数。计数器只保存汇总数字，不记录 IP 地址、个人标识或留言内容。",
+    privacy_toggle: "允许此浏览器参与匿名统计",
+    privacy_signal: "已遵循浏览器的隐私偏好，停用统计。",
+    privacy_save: "保存设置",
+    privacy_temporary: "设置仅在本次浏览期间有效。",
     feedback_fab: "给我建议",
     feedback_title: "职业发展建议箱",
     feedback_intro: "欢迎提供你对我职业发展的建议，无需填写姓名。",
@@ -810,3 +828,113 @@ feedbackForm?.addEventListener("submit", async (event) => {
     feedbackSubmitButton?.removeAttribute("disabled");
   }
 });
+
+function startStatistics() {
+  const key = "qitai-no-stats";
+  const endpoint = "https://qitai-insights.qitai-insights.workers.dev/collect";
+  const privacy = document.getElementById("privacy");
+  const open = document.querySelector(".privacy-open");
+  const toggle = document.getElementById("allow-stats");
+  const restricted = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" ||
+    window.doNotTrack === "1" || navigator.msDoNotTrack === "1";
+  let enabled = !restricted;
+  try {
+    if (localStorage.getItem(key) === "off") enabled = false;
+  } catch {
+    enabled = false;
+  }
+
+  open.hidden = false;
+  open.title = getCopy().privacy_label;
+  languageButtons.forEach(button => button.addEventListener("click", () => {
+    open.title = getCopy().privacy_label;
+  }));
+  open.addEventListener("click", () => {
+    closeNavigation();
+    toggle.checked = enabled;
+    toggle.disabled = restricted;
+    document.getElementById("privacy-signal").hidden = !restricted;
+    privacy.returnValue = "";
+    privacy.showModal();
+  });
+  privacy.addEventListener("close", () => {
+    if (mobile.matches) navToggle.focus();
+    if (privacy.returnValue !== "save" || restricted || enabled === toggle.checked) return;
+    enabled = toggle.checked;
+    try {
+      localStorage.setItem(key, enabled ? "on" : "off");
+      // Reload to detach any previously installed third-party beacon handlers.
+      location.reload();
+    } catch {
+      showCopyToast(getCopy().privacy_temporary);
+      if (enabled) begin();
+    }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === key && event.newValue === "off" && enabled) {
+      enabled = false;
+      location.reload();
+    }
+  });
+
+  function source() {
+    if (/MicroMessenger/i.test(navigator.userAgent)) return "social";
+    if (!document.referrer) return "direct";
+    try {
+      const name = new URL(document.referrer).hostname;
+      if (name === location.hostname) return "direct";
+      if (/(^|\.)google\.[a-z.]+$/.test(name)) return "google";
+      for (const site of ["bing", "baidu", "linkedin", "github"]) {
+        if (name === site + ".com" || name.endsWith("." + site + ".com")) return site;
+      }
+      if (/(^|\.)(t\.co|x\.com|facebook\.com|instagram\.com|weixin\.qq\.com)$/.test(name)) return "social";
+    } catch { return "other"; }
+    return "other";
+  }
+  function count(body) {
+    if (!enabled) return;
+    fetch(endpoint, {
+      method: "POST", body, keepalive: true, credentials: "omit",
+      referrerPolicy: "no-referrer", redirect: "error", cache: "no-store"
+    }).catch(() => {});
+  }
+
+  let started = false;
+  function begin() {
+    if (started || !enabled || !["qitai.ink", "www.qitai.ink"].includes(location.hostname)) return;
+    started = true;
+    const beacon = document.createElement("script");
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.dataset.cfBeacon = '{"token":"bb8da6b210444a34b962a63477b730d3"}';
+    document.head.append(beacon);
+
+    let viewed = false;
+    let visibleSince = null;
+    let elapsed = 0;
+    let timer;
+    const thresholds = [30000, 90000];
+    function reading() {
+      clearTimeout(timer);
+      const now = performance.now();
+      if (visibleSince !== null) elapsed += now - visibleSince;
+      visibleSince = document.visibilityState === "visible" ? now : null;
+      if (!enabled) return;
+      if (visibleSince !== null && !viewed) {
+        viewed = true;
+        count("view:" + activeLanguage + ":" + source());
+      }
+      while (thresholds.length && elapsed >= thresholds[0]) count("read" + thresholds.shift() / 1000);
+      if (visibleSince !== null && thresholds.length) timer = setTimeout(reading, thresholds[0] - elapsed);
+    }
+    document.addEventListener("visibilitychange", reading);
+    reading();
+    for (const [selector, action] of [
+      [".hero-actions a[target]", "cv"], ['a[href^="mailto:"]', "email"], ['a[href^="tel:"]', "phone"],
+      ["[data-copy]:first-of-type", "wechat"], ["[data-copy]:last-of-type", "discord"]
+    ]) {
+      document.querySelector(selector)?.addEventListener("click", () => count(action));
+    }
+  }
+  begin();
+}
+startStatistics();

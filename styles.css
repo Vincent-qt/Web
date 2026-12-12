@@ -860,3 +860,31 @@ details.career-item:first-child { border-top: 1px solid var(--rule); }
   .section-intro { break-after: avoid; }
   .site-footer { padding-bottom: 0; }
 }
+
+.privacy-open { color: var(--gold); display: inline-flex; align-items: center; gap: 8px; }
+.privacy-open .icon { width: 19px; height: 19px; }
+.privacy-panel {
+  width: min(440px, calc(100% - 30px));
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 32px);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.privacy-panel h2 { font-size: 26px; }
+.privacy-panel::backdrop { background: rgb(42 39 30 / 30%); }
+.privacy-panel p { font-size: 16px; color: var(--body); }
+.privacy-panel form { display: grid; gap: 18px; }
+.privacy-panel label { display: flex; align-items: center; gap: 9px; }
+.privacy-panel input { accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+.privacy-panel button { justify-self: end; }
+@media (min-width: 901px) {
+  .privacy-open span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .privacy-open { min-width: 32px; justify-content: center; }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .site-nav { gap: 14px; }
+}
+@media (max-width: 900px) {
+  .privacy-open { padding: 12px 0; border-top: 1px solid var(--rule); }
+}

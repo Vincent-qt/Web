@@ -138,6 +138,10 @@
           <a href="#education" data-i18n="nav_education">Education</a>
           <a href="#skills" data-i18n="nav_skills">Skills</a>
           <a href="#contact" data-i18n="nav_contact">Contact</a>
+          <button class="privacy-open" type="button" aria-haspopup="dialog" aria-controls="privacy" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8.5 11.5l2.5 2.4 4.8-5"/></svg>
+            <span data-i18n="privacy_label">Privacy settings</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -518,13 +522,15 @@
       </div>
     </dialog>
 
-    <!-- Cloudflare Web Analytics -->
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token":"bb8da6b210444a34b962a63477b730d3"}'
-    ></script>
-    <!-- End Cloudflare Web Analytics -->
+    <dialog class="privacy-panel" id="privacy" aria-labelledby="privacy-title" aria-describedby="privacy-body">
+      <form method="dialog">
+        <h2 id="privacy-title" data-i18n="privacy_label">Privacy settings</h2>
+        <p id="privacy-body" data-i18n="privacy_body">This site uses Cloudflare Web Analytics and a 30-day counter for traffic, region, referral category, browser, device, language, reading time and clicks. The counter stores totals only, not IP addresses, identifiers or messages.</p>
+        <label><input type="checkbox" id="allow-stats"> <span data-i18n="privacy_toggle">Allow anonymous statistics on this browser</span></label>
+        <p id="privacy-signal" data-i18n="privacy_signal" hidden>Statistics are off because of your browser’s privacy preference.</p>
+        <button class="button button-primary" type="submit" value="save" data-i18n="privacy_save">Save settings</button>
+      </form>
+    </dialog>
     <script src="./app.js?v=__BUILD_VERSION__"></script>
   </body>
 </html>
